@@ -1,0 +1,4 @@
+# Cloudflare Pages — proxy API to your backend (same-origin admin login)
+# Replace YOUR-API-HOST with your Render/Railway host, e.g. free-thinkers-club-api.onrender.com
+/api/*  https://YOUR-API-HOST.onrender.com/api/:splat  200
+/uploads/*  https://YOUR-API-HOST.onrender.com/uploads/:splat  200

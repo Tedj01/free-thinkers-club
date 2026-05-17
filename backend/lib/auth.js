@@ -41,22 +41,36 @@ function getConfiguredAdminUsername() {
 }
 
 function getAdminFromRequest(req) {
-  const token = req.cookies?.[COOKIE_NAME];
-  return verifySessionToken(token);
+  const bearer = req.headers.authorization;
+  if (bearer?.startsWith('Bearer ')) {
+    return verifySessionToken(bearer.slice(7).trim());
+  }
+  return verifySessionToken(req.cookies?.[COOKIE_NAME]);
+}
+
+function usesCrossSiteCookies() {
+  return (
+    process.env.COOKIE_CROSS_SITE === 'true' ||
+    (process.env.NODE_ENV === 'production' && Boolean(process.env.FRONTEND_URL))
+  );
+}
+
+function cookieOptions() {
+  const crossSite = usesCrossSiteCookies();
+  return {
+    httpOnly: true,
+    sameSite: crossSite ? 'none' : 'lax',
+    maxAge: MAX_AGE_MS,
+    secure: crossSite || process.env.NODE_ENV === 'production',
+  };
 }
 
 function setAdminCookie(res, token) {
-  const crossOrigin = Boolean(process.env.FRONTEND_URL && process.env.NODE_ENV === 'production');
-  res.cookie(COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: crossOrigin ? 'none' : 'lax',
-    maxAge: MAX_AGE_MS,
-    secure: crossOrigin || process.env.NODE_ENV === 'production',
-  });
+  res.cookie(COOKIE_NAME, token, cookieOptions());
 }
 
 function clearAdminCookie(res) {
-  res.clearCookie(COOKIE_NAME);
+  res.clearCookie(COOKIE_NAME, cookieOptions());
 }
 
 module.exports = {

@@ -32,15 +32,34 @@ const PERSIST_ROOT = process.env.PERSIST_PATH || __dirname;
 const DATA_FILE = path.join(PERSIST_ROOT, 'data', 'papers.json');
 const UPLOADS_DIR = path.join(PERSIST_ROOT, 'uploads');
 
+function normalizeOrigin(url) {
+  return url.replace(/\/$/, '');
+}
+
 const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => normalizeOrigin(o.trim()))
   .filter(Boolean);
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  const normalized = normalizeOrigin(origin);
+  if (allowedOrigins.includes(normalized)) return true;
+  if (process.env.ALLOW_CF_PAGES === 'true') {
+    try {
+      const host = new URL(origin).hostname;
+      if (host.endsWith('.pages.dev') || host.endsWith('.cloudflare.dev')) return true;
+    } catch {
+      /* ignore */
+    }
+  }
+  return false;
+}
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         callback(null, true);
       } else {
         callback(new Error('Not allowed by CORS'));
@@ -49,6 +68,8 @@ app.use(
     credentials: true,
   })
 );
+
+app.set('trust proxy', 1);
 
 [UPLOADS_DIR, path.dirname(DATA_FILE)].forEach((dir) => {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -148,7 +169,7 @@ app.post('/api/admin/login', (req, res) => {
 
   const token = createSessionToken();
   setAdminCookie(res, token);
-  res.json({ success: true, isAdmin: true });
+  res.json({ success: true, isAdmin: true, token });
 });
 
 app.post('/api/admin/logout', (_req, res) => {

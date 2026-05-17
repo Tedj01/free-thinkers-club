@@ -7,8 +7,28 @@ const App = {
     return `${base}${path}`;
   },
 
+  getAdminToken() {
+    try {
+      return sessionStorage.getItem('ftc_admin_token') || '';
+    } catch {
+      return '';
+    }
+  },
+
+  setAdminToken(token) {
+    try {
+      if (token) sessionStorage.setItem('ftc_admin_token', token);
+      else sessionStorage.removeItem('ftc_admin_token');
+    } catch {
+      /* ignore */
+    }
+  },
+
   fetchOpts(extra = {}) {
-    return { credentials: 'include', ...extra };
+    const headers = { ...(extra.headers || {}) };
+    const token = this.getAdminToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    return { credentials: 'include', ...extra, headers };
   },
 
   async parseJsonResponse(res) {
@@ -432,6 +452,7 @@ const App = {
         </div>`;
       document.getElementById('logout-btn').addEventListener('click', async () => {
         await fetch(this.apiUrl('/api/admin/logout'), { ...this.fetchOpts(), method: 'POST' });
+        this.setAdminToken('');
         window.location.reload();
       });
     };
@@ -468,6 +489,7 @@ const App = {
           });
           const data = await this.parseJsonResponse(res);
           if (!res.ok) throw new Error(data.hint ? `${data.error} ${data.hint}` : data.error || 'Login failed');
+          if (data.token) this.setAdminToken(data.token);
           this.isAdmin = true;
           renderLoggedIn();
           this.showAlert(alertEl, 'Logged in successfully.', 'success');
