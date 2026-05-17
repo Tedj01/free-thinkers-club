@@ -1,0 +1,24 @@
+{
+  "name": "free-thinkers-club",
+  "version": "2.0.0",
+  "description": "Free Thinkers Club — research publication and peer review",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:api": "npm start --prefix backend",
+    "start:frontend": "npx --yes serve frontend -l 3000",
+    "install:all": "npm install && npm install --prefix backend",
+    "open": "start http://localhost:3000"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.10.0",
+    "uuid": "^11.1.0"
+  }
+}

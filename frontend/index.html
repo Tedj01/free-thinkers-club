@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Thinkers Club — Research Publications</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/logo.svg" alt="" class="brand-logo" width="56" height="56">
+        <div class="brand-text">
+          <h1>Free Thinkers Club</h1>
+          <p>Where theories are formulated and tested scientifically</p>
+        </div>
+      </a>
+      <nav>
+        <a href="/" class="active">Publications</a>
+        <a href="/upload.html">Publish Paper</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Research Publications</h2>
+      <p>Peer-reviewed discourse for independent minds. All reviews and star ratings are public for every visitor.</p>
+    </section>
+
+    <div id="filters-bar" class="filters-wrap"></div>
+
+    <section id="papers-list" class="papers-grid" aria-live="polite">
+      <p class="loading">Loading publications…</p>
+    </section>
+
+    <section id="all-reviews-section" class="reviews-public-section" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Free Thinkers Club</strong> — Open inquiry, rigorous science. · <a href="/deployment" style="color:var(--gold-soft)">Deployment guide</a></p>
+  </footer>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const filters = {
+        category: params.get('category') || '',
+        tag: params.get('tag') || '',
+      };
+      App.renderPapersList(document.getElementById('papers-list'), filters);
+    });
+  </script>
+</body>
+</html>

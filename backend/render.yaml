@@ -1,0 +1,13 @@
+# Deploy API only — Root Directory: backend
+services:
+  - type: web
+    name: free-thinkers-club-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

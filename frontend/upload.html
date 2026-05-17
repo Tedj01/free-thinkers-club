@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish Paper — Free Thinkers Club</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/logo.svg" alt="" class="brand-logo" width="56" height="56">
+        <div class="brand-text">
+          <h1>Free Thinkers Club</h1>
+          <p>Where theories are formulated and tested scientifically</p>
+        </div>
+      </a>
+      <nav>
+        <a href="/">Publications</a>
+        <a href="/upload.html" class="active">Publish Paper</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-panel">
+      <h2>Publish a Research Paper</h2>
+      <p style="text-align:center;color:var(--muted);margin-top:-0.5rem;margin-bottom:1.5rem;">
+        Upload your journal PDF. The publication date and time are recorded automatically when you submit.
+      </p>
+
+      <div id="upload-alert" hidden></div>
+
+      <form id="upload-form">
+        <div class="form-group">
+          <label for="title">Paper Title *</label>
+          <input type="text" id="title" name="title" required placeholder="e.g. A Framework for Open Scientific Inquiry">
+        </div>
+
+        <div class="form-group">
+          <label for="authors">Authors</label>
+          <input type="text" id="authors" name="authors" placeholder="Dr. Jane Doe, Dr. John Smith">
+        </div>
+
+        <div class="form-group">
+          <label for="abstract">Abstract / Summary</label>
+          <textarea id="abstract" name="abstract" placeholder="Brief overview of the research, methods, and findings…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="" disabled selected>Select a category</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tags">Tags</label>
+          <input type="text" id="tags" name="tags" placeholder="e.g. quantum, hypothesis, peer-review (comma-separated)">
+          <p class="form-hint">Comma-separated tags help visitors filter publications.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="pdf">Journal PDF *</label>
+          <div class="file-input-wrap">
+            <input type="file" id="pdf" name="pdf" accept="application/pdf,.pdf" required>
+          </div>
+          <p class="form-hint">PDF only, max 25 MB. Publication timestamp is set on upload.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold" id="submit-btn">Publish Paper</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Free Thinkers Club</strong> — Open inquiry, rigorous science.</p>
+  </footer>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      App.initUploadForm(document.getElementById('upload-form'), document.getElementById('upload-alert'));
+    });
+  </script>
+</body>
+</html>
