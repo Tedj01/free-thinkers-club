@@ -12,3 +12,9 @@ backend/uploads/*
 
 # Legacy folder (use frontend/ instead)
 public/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
