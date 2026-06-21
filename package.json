@@ -11,7 +11,9 @@
     "start:api": "npm start --prefix backend",
     "start:frontend": "npx --yes serve frontend -l 3000",
     "install:all": "npm install && npm install --prefix backend",
-    "open": "start http://localhost:3000"
+    "open": "start http://localhost:3000",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
@@ -20,5 +22,8 @@
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^6.10.0",
     "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.92.0"
   }
 }
